@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Cafeteria - Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #FFFFFF;
+            --accent: #FF0000;
+            --light: #F5F5F5;
+            --dark: #1A1A1A;
+            --text: #333333;
+            --background: #F8F8F8;
+            --card: #FFFFFF;
+            --danger: #C53030;
+            --warning: #D69E2E;
+            --success: #38A169;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #333333);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--accent);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            color: var(--primary);
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .stat-card.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .stat-card.danger {
+            border-left-color: var(--accent);
+        }
+        
+        .stat-card.success {
+            border-left-color: var(--success);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 1100px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .dashboard-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-small {
+            padding: 0.3rem 0.7rem;
+            font-size: 0.8rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #333333;
+        }
+        
+        .btn-secondary {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #cc0000;
+        }
+        
+        .btn-danger {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #cc0000;
+        }
+        
+        .order-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .order-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .order-id {
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .order-time {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        .order-items {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .order-total {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #ffe6e6;
+            color: var(--accent);
+        }
+        
+        .status-preparing {
+            background: #fff0e6;
+            color: var(--warning);
+        }
+        
+        .status-ready {
+            background: #e6f2e6;
+            color: var(--success);
+        }
+        
+        .status-completed {
+            background: #e6f0f2;
+            color: var(--primary);
+        }
+        
+        .stock-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .stock-table th, .stock-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stock-table th {
+            background: #f5f5f5;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .stock-level {
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .stock-good {
+            background: #e6f2e6;
+            color: var(--success);
+        }
+        
+        .stock-low {
+            background: #fff0e6;
+            color: var(--warning);
+        }
+        
+        .stock-out {
+            background: #ffe6e6;
+            color: var(--accent);
+        }
+        
+        .analytics-chart {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chart-placeholder {
+            text-align: center;
+            color: #666;
+        }
+        
+        .chart-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .order-details {
+            margin-bottom: 1.5rem;
+        }
+        
+        .order-detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+        }
+        
+        .detail-value {
+            color: #666;
+        }
+        
+        .filter-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .staff-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+        }
+        
+        .staff-member {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .staff-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .staff-name {
+            font-weight: 600;
+        }
+        
+        .staff-role {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        .report-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .report-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .report-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .report-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .report-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Campus Cafeteria - Management</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-tab="dashboard">Dashboard</a></li>
+                    <li><a href="#" data-tab="orders">Orders</a></li>
+                    <li><a href="#" data-tab="inventory">Inventory</a></li>
+                    <li><a href="#" data-tab="analytics">Analytics</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="user-avatar">MN</div>
+                <span>Mrs. Nthabeleng</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-header">
+                <h2 class="page-title">Management Dashboard</h2>
+                <div class="card-actions">
+                    <button class="btn btn-primary" id="refresh-data">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+            
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value" id="pending-orders">12</div>
+                    <div class="stat-label">Pending Orders</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-value" id="preparing-orders">8</div>
+                    <div class="stat-label">Preparing Orders</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-value" id="ready-orders">5</div>
+                    <div class="stat-label">Ready for Pickup</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-value" id="low-stock-items">3</div>
+                    <div class="stat-label">Low Stock Items</div>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Orders</h3>
+                            <div class="card-actions">
+                                <button class="btn btn-secondary" id="view-all-orders">
+                                    <i class="fas fa-list"></i> View All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-list" id="recent-orders">
+                            <!-- Recent orders will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Low Stock Alert</h3>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" id="restock-items">
+                                    <i class="fas fa-boxes"></i> Restock Items
+                                </button>
+                            </div>
+                        </div>
+                        <table class="stock-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Current Stock</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="low-stock-table">
+                                <!-- Low stock items will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Today's Summary</h3>
+                        </div>
+                        <div class="analytics-chart">
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Today's revenue: <strong>R1,245.00</strong></p>
+                                <p>Orders completed: <strong>24</strong></p>
+                                <p>Average preparation time: <strong>12 min</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Quick Actions</h3>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn btn-primary" id="add-menu-item">
+                                <i class="fas fa-plus"></i> Add Menu Item
+                            </button>
+                            <button class="btn btn-secondary" id="update-stock">
+                                <i class="fas fa-edit"></i> Update Stock
+                            </button>
+                            <button class="btn btn-secondary" id="view-reports">
+                                <i class="fas fa-chart-line"></i> View Reports
+                            </button>
+                            <button class="btn btn-secondary" id="manage-staff">
+                                <i class="fas fa-users"></i> Manage Staff
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Orders Management -->
+        <div id="orders" class="tab-content">
+            <div class="dashboard-header">
+                <h2 class="page-title">Order Management</h2>
+                <div class="card-actions">
+                    <button class="btn btn-primary" id="filter-orders">
+                        <i class="fas fa-filter"></i> Filter Orders
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title">All Orders</h3>
+                    <div class="card-actions">
+                        <select id="order-status-filter" class="form-input" style="width: auto;">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="ready">Ready</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="order-list" id="all-orders">
+                    <!-- All orders will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Inventory Management -->
+        <div id="inventory" class="tab-content">
+            <div class="dashboard-header">
+                <h2 class="page-title">Inventory Management</h2>
+                <div class="card-actions">
+                    <button class="btn btn-primary" id="add-new-item">
+                        <i class="fas fa-plus"></i> Add New Item
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title">Stock Overview</h3>
+                    
+                </div>
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Category</th>
+                            <th>Current Stock</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table">
+                        <!-- Inventory items will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Analytics -->
+        <div id="analytics" class="tab-content">
+            <div class="dashboard-header">
+                <h2 class="page-title">Sales Analytics</h2>
+                <div class="card-actions">
+                    <select id="time-period" class="form-input" style="width: auto;">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value">R<span id="total-revenue">5,678</span></div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-orders">142</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avg-order-value">R40.12</div>
+                    <div class="stat-label">Average Order Value</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="popular-item">Chips</div>
+                    <div class="stat-label">Most Popular Item</div>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Sales Trend</h3>
+                    </div>
+                    <div class="analytics-chart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Sales trend visualization</p>
+                            <p>Peak hours: 12:00 - 14:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Top Selling Items</h3>
+                    </div>
+                    <div class="analytics-chart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Product performance chart</p>
+                            <p>Top seller: Medium Chips (28%)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="order-details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Order Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="order-details-content">
+                <!-- Order details will be populated by JavaScript -->
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="close-order-modal">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="update-stock-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Update Stock</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="stock-item">Item</label>
+                <select class="form-input" id="stock-item">
+                    <!-- Options will be populated by JavaScript -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="stock-quantity">New Quantity</label>
+                <input type="number" class="form-input" id="stock-quantity" min="0">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancel-stock-update">Cancel</button>
+                <button class="btn btn-primary" id="save-stock-update">Update Stock</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="filter-orders-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Filter Orders</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="filter-options">
+                <div class="form-group">
+                    <label class="form-label" for="filter-status">Status</label>
+                    <select class="form-input" id="filter-status">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="ready">Ready</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="filter-date">Date</label>
+                    <input type="date" class="form-input" id="filter-date">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="filter-min-amount">Minimum Amount</label>
+                    <input type="number" class="form-input" id="filter-min-amount" placeholder="R0.00">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="filter-max-amount">Maximum Amount</label>
+                    <input type="number" class="form-input" id="filter-max-amount" placeholder="R100.00">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancel-filter">Cancel</button>
+                <button class="btn btn-primary" id="apply-filter">Apply Filter</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="add-menu-item-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Menu Item</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="item-name">Item Name</label>
+                <input type="text" class="form-input" id="item-name" placeholder="Enter item name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="item-category">Category</label>
+                <select class="form-input" id="item-category">
+                    <option value="Main">Main</option>
+                    <option value="Snack">Snack</option>
+                    <option value="Drink">Drink</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="item-price">Price (R)</label>
+                <input type="number" class="form-input" id="item-price" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="item-stock">Initial Stock</label>
+                <input type="number" class="form-input" id="item-stock" min="0" placeholder="0">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancel-add-item">Cancel</button>
+                <button class="btn btn-primary" id="save-menu-item">Add Item</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="view-reports-modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Reports</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="report-list" id="reports-list">
+                <!-- Reports will be populated by JavaScript -->
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="close-reports">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="manage-staff-modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Manage Staff</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="staff-list" id="staff-list">
+                <!-- Staff members will be populated by JavaScript -->
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" id="add-staff-member">
+                    <i class="fas fa-plus"></i> Add Staff Member
+                </button>
+                <button class="btn btn-secondary" id="close-staff-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Campus Cafeteria. All rights reserved.</p>
+            <p>Management System v2.1</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for the management system
+        const menuItems = [
+            { id: 1, name: "Small Chips", category: "Main", stock: 20, price: 15.00, status: "good" },
+            { id: 2, name: "Medium Chips", category: "Main", stock: 15, price: 25.00, status: "good" },
+            { id: 3, name: "Large Chips", category: "Main", stock: 10, price: 35.00, status: "good" },
+            { id: 4, name: "Dibeko", category: "Main", stock: 8, price: 45.00, status: "good" },
+            { id: 5, name: "Polony", category: "Main", stock: 3, price: 40.00, status: "low" },
+            { id: 7, name: "Rassian & Chips", category: "Main", stock: 10, price: 45.00, status: "good" },
+            { id: 8, name: "GoSlow", category: "Snack", stock: 25, price: 12.00, status: "good" },
+            { id: 9, name: "Fanta Orange", category: "Drink", stock: 30, price: 15.00, status: "good" },
+            { id: 10, name: "Stoney", category: "Drink", stock: 5, price: 15.00, status: "low" },
+            { id: 11, name: "Coke", category: "Drink", stock: 25, price: 15.00, status: "good" },
+        ];
+
+        const orders = [
+            { id: 101, items: ["Small Chips", "Coke", "GoSlow"], status: "ready", total: 42.00, time: "10:25 AM", date: "2023-11-15" },
+            { id: 102, items: ["Polony", "Fanta Orange"], status: "preparing", total: 55.00, time: "10:30 AM", date: "2023-11-15" },
+            { id: 103, items: ["Large Chips"], status: "preparing", total: 35.00, time: "10:35 AM", date: "2023-11-15" },
+            { id: 104, items: ["Medium Chips", "Stoney"], status: "pending", total: 40.00, time: "10:40 AM", date: "2023-11-15" },
+            { id: 105, items: ["Dibeko", "Coke"], status: "pending", total: 60.00, time: "10:45 AM", date: "2023-11-15" },
+            { id: 106, items: ["Rassian & Chips", "Fanta Orange"], status: "completed", total: 60.00, time: "10:15 AM", date: "2023-11-15" },
+            { id: 107, items: ["Small Chips"], status: "completed", total: 15.00, time: "10:10 AM", date: "2023-11-15" },
+            { id: 108, items: ["Coke"], status: "completed", total: 65.00, time: "09:45 AM", date: "2023-11-15" },
+            { id: 109, items: ["Large Chips", "GoSlow"], status: "completed", total: 47.00, time: "09:30 AM", date: "2023-11-15" },
+            { id: 110, items: ["Medium Chips", "Fanta Orange", "GoSlow"], status: "completed", total: 52.00, time: "09:15 AM", date: "2023-11-15" }
+        ];
+
+        const staffMembers = [
+            { id: 1, name: "John Smith", role: "Cashier", status: "Active" },
+            { id: 2, name: "Sarah Johnson", role: "Cook", status: "Active" },
+            { id: 3, name: "Michael Brown", role: "Cook", status: "Active" },
+            { id: 4, name: "Emily Davis", role: "Cashier", status: "On Leave" },
+            { id: 5, name: "David Wilson", role: "Manager", status: "Active" }
+        ];
+
+        const reports = [
+            { id: 1, title: "Daily Sales Report", description: "Summary of today's sales and performance metrics", date: "2023-11-15" },
+            { id: 2, title: "Weekly Inventory Report", description: "Inventory levels and restocking recommendations", date: "2023-11-14" },
+            { id: 3, title: "Monthly Financial Summary", description: "Revenue, expenses, and profit analysis for the month", date: "2023-11-01" },
+            { id: 4, title: "Staff Performance Review", description: "Employee performance metrics and attendance records", date: "2023-10-31" },
+            { id: 5, title: "Customer Feedback Analysis", description: "Analysis of customer reviews and satisfaction ratings", date: "2023-10-28" }
+        ];
+
+        // Analytics data for different time periods
+        const analyticsData = {
+            today: {
+                totalRevenue: 5678,
+                totalOrders: 142,
+                avgOrderValue: 40.12,
+                popularItem: "Medium Chips"
+            },
+            week: {
+                totalRevenue: 24567,
+                totalOrders: 612,
+                avgOrderValue: 40.14,
+                popularItem: "Small Chips"
+            },
+            month: {
+                totalRevenue: 98765,
+                totalOrders: 2465,
+                avgOrderValue: 40.08,
+                popularItem: "Coke"
+            }
+        };
+
+        // Initialize the management system
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDashboard();
+            renderOrdersManagement();
+            renderInventory();
+            setupEventListeners();
+            updateAnalytics('today');
+        });
+
+        // Render dashboard
+        function renderDashboard() {
+            // Update stats
+            document.getElementById('pending-orders').textContent = 
+                orders.filter(order => order.status === 'pending').length;
+            document.getElementById('preparing-orders').textContent = 
+                orders.filter(order => order.status === 'preparing').length;
+            document.getElementById('ready-orders').textContent = 
+                orders.filter(order => order.status === 'ready').length;
+            document.getElementById('low-stock-items').textContent = 
+                menuItems.filter(item => item.status === 'low' || item.status === 'out').length;
+            
+            // Render recent orders
+            const recentOrdersContainer = document.getElementById('recent-orders');
+            recentOrdersContainer.innerHTML = '';
+            
+            const recentOrders = orders.slice(0, 5);
+            recentOrders.forEach(order => {
+                const orderElement = createOrderElement(order);
+                recentOrdersContainer.appendChild(orderElement);
+            });
+            
+            // Render low stock table
+            const lowStockTable = document.getElementById('low-stock-table');
+            lowStockTable.innerHTML = '';
+            
+            const lowStockItems = menuItems.filter(item => item.status === 'low' || item.status === 'out');
+            lowStockItems.forEach(item => {
+                const row = document.createElement('tr');
+                
+                let stockClass = 'stock-good';
+                let stockText = 'Good';
+                
+                if (item.status === 'low') {
+                    stockClass = 'stock-low';
+                    stockText = 'Low';
+                } else if (item.status === 'out') {
+                    stockClass = 'stock-out';
+                    stockText = 'Out of Stock';
+                }
+                
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${item.stock}</td>
+                    <td><span class="stock-level ${stockClass}">${stockText}</span></td>
+                    <td>
+                        <button class="btn btn-primary btn-small restock-btn" data-id="${item.id}">
+                            <i class="fas fa-plus"></i> Restock
+                        </button>
+                    </td>
+                `;
+                
+                lowStockTable.appendChild(row);
+            });
+        }
+
+        // Render orders management
+        function renderOrdersManagement() {
+            const allOrdersContainer = document.getElementById('all-orders');
+            allOrdersContainer.innerHTML = '';
+            
+            const statusFilter = document.getElementById('order-status-filter').value;
+            let filteredOrders = orders;
+            
+            if (statusFilter !== 'all') {
+                filteredOrders = orders.filter(order => order.status === statusFilter);
+            }
+            
+            filteredOrders.forEach(order => {
+                const orderElement = createOrderElement(order, true);
+                allOrdersContainer.appendChild(orderElement);
+            });
+        }
+
+        // Render inventory
+        function renderInventory() {
+            const inventoryTable = document.getElementById('inventory-table');
+            inventoryTable.innerHTML = '';
+            
+            menuItems.forEach(item => {
+                const row = document.createElement('tr');
+                
+                let stockClass = 'stock-good';
+                let stockText = 'Good';
+                
+                if (item.status === 'low') {
+                    stockClass = 'stock-low';
+                    stockText = 'Low';
+                } else if (item.status === 'out') {
+                    stockClass = 'stock-out';
+                    stockText = 'Out of Stock';
+                }
+                
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${item.category}</td>
+                    <td>${item.stock}</td>
+                    <td>R${item.price.toFixed(2)}</td>
+                    <td><span class="stock-level ${stockClass}">${stockText}</span></td>
+                    <td>
+                        <button class="btn btn-primary btn-small update-stock-btn" data-id="${item.id}">
+                            <i class="fas fa-edit"></i> Update
+                        </button>
+                    </td>
+                `;
+                
+                inventoryTable.appendChild(row);
+            });
+        }
+
+        // Create order element
+        function createOrderElement(order, showDetails = false) {
+            const orderElement = document.createElement('div');
+            orderElement.className = 'order-card';
+            
+            let statusClass = 'status-pending';
+            let statusText = 'Pending';
+            
+            if (order.status === 'preparing') {
+                statusClass = 'status-preparing';
+                statusText = 'Preparing';
+            } else if (order.status === 'ready') {
+                statusClass = 'status-ready';
+                statusText = 'Ready for Pickup';
+            } else if (order.status === 'completed') {
+                statusClass = 'status-completed';
+                statusText = 'Completed';
+            }
+            
+            orderElement.innerHTML = `
+                <div class="order-header">
+                    <div class="order-id">Order #${order.id}</div>
+                    <div class="order-time">${order.time}</div>
+                </div>
+                <div class="order-items">${order.items.join(', ')}</div>
+                <div class="order-footer">
+                    <div class="order-total">R${order.total.toFixed(2)}</div>
+                    <div class="order-actions">
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                        ${showDetails ? `<button class="btn btn-secondary btn-small view-order-btn" data-id="${order.id}">
+                            <i class="fas fa-eye"></i> Details
+                        </button>` : ''}
+                        ${order.status === 'pending' ? `<button class="btn btn-primary btn-small start-order-btn" data-id="${order.id}">
+                            <i class="fas fa-play"></i> Start
+                        </button>` : ''}
+                        ${order.status === 'preparing' ? `<button class="btn btn-success btn-small complete-order-btn" data-id="${order.id}">
+                            <i class="fas fa-check"></i> Ready
+                        </button>` : ''}
+                        ${order.status === 'ready' ? `<button class="btn btn-secondary btn-small collect-order-btn" data-id="${order.id}">
+                            <i class="fas fa-check-double"></i> Collected
+                        </button>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            return orderElement;
+        }
+
+        // Update analytics based on time period
+        function updateAnalytics(period) {
+            const data = analyticsData[period];
+            
+            document.getElementById('total-revenue').textContent = data.totalRevenue.toLocaleString();
+            document.getElementById('total-orders').textContent = data.totalOrders;
+            document.getElementById('avg-order-value').textContent = `R${data.avgOrderValue}`;
+            document.getElementById('popular-item').textContent = data.popularItem;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('nav a').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Update active nav link
+                    document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target tab content
+                    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+            
+            // Order status filter
+            document.getElementById('order-status-filter').addEventListener('change', function() {
+                renderOrdersManagement();
+            });
+            
+            // Time period filter for analytics
+            document.getElementById('time-period').addEventListener('change', function() {
+                updateAnalytics(this.value);
+            });
+            
+            // Refresh data
+            document.getElementById('refresh-data').addEventListener('click', function() {
+                alert('Data refreshed!');
+                renderDashboard();
+                renderOrdersManagement();
+                renderInventory();
+            });
+            
+            // View all orders
+            document.getElementById('view-all-orders').addEventListener('click', function() {
+                document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="orders"]').classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                document.getElementById('orders').classList.add('active');
+            });
+            
+            // Restock items
+            document.getElementById('restock-items').addEventListener('click', function() {
+                document.getElementById('update-stock-modal').classList.add('active');
+                
+                // Populate the stock item dropdown
+                const stockItemSelect = document.getElementById('stock-item');
+                stockItemSelect.innerHTML = '';
+                
+                const lowStockItems = menuItems.filter(item => item.status === 'low' || item.status === 'out');
+                lowStockItems.forEach(item => {
+                    const option = document.createElement('option');
+                    option.value = item.id;
+                    option.textContent = item.name;
+                    stockItemSelect.appendChild(option);
+                });
+            });
+            
+            // Filter orders button
+            document.getElementById('filter-orders').addEventListener('click', function() {
+                document.getElementById('filter-orders-modal').classList.add('active');
+            });
+            
+            // Apply filter
+            document.getElementById('apply-filter').addEventListener('click', function() {
+                const status = document.getElementById('filter-status').value;
+                const date = document.getElementById('filter-date').value;
+                const minAmount = parseFloat(document.getElementById('filter-min-amount').value) || 0;
+                const maxAmount = parseFloat(document.getElementById('filter-max-amount').value) || 1000;
+                
+                let filteredOrders = orders;
+                
+                if (status !== 'all') {
+                    filteredOrders = filteredOrders.filter(order => order.status === status);
+                }
+                
+                if (date) {
+                    filteredOrders = filteredOrders.filter(order => order.date === date);
+                }
+                
+                filteredOrders = filteredOrders.filter(order => 
+                    order.total >= minAmount && order.total <= maxAmount
+                );
+                
+                // Update the orders display
+                const allOrdersContainer = document.getElementById('all-orders');
+                allOrdersContainer.innerHTML = '';
+                
+                filteredOrders.forEach(order => {
+                    const orderElement = createOrderElement(order, true);
+                    allOrdersContainer.appendChild(orderElement);
+                });
+                
+                document.getElementById('filter-orders-modal').classList.remove('active');
+                alert(`Filter applied! Showing ${filteredOrders.length} orders.`);
+            });
+            
+            // Cancel filter
+            document.getElementById('cancel-filter').addEventListener('click', function() {
+                document.getElementById('filter-orders-modal').classList.remove('active');
+            });
+            
+            // Add menu item
+            document.getElementById('add-menu-item').addEventListener('click', function() {
+                document.getElementById('add-menu-item-modal').classList.add('active');
+            });
+            
+            // Save menu item
+            document.getElementById('save-menu-item').addEventListener('click', function() {
+                const name = document.getElementById('item-name').value;
+                const category = document.getElementById('item-category').value;
+                const price = parseFloat(document.getElementById('item-price').value);
+                const stock = parseInt(document.getElementById('item-stock').value);
+                
+                if (name && !isNaN(price) && !isNaN(stock)) {
+                    const newId = menuItems.length > 0 ? Math.max(...menuItems.map(i => i.id)) + 1 : 1;
+                    const status = stock === 0 ? 'out' : (stock < 5 ? 'low' : 'good');
+                    
+                    menuItems.push({
+                        id: newId,
+                        name: name,
+                        category: category,
+                        stock: stock,
+                        price: price,
+                        status: status
+                    });
+                    
+                    alert(`"${name}" added to menu!`);
+                    document.getElementById('add-menu-item-modal').classList.remove('active');
+                    renderDashboard();
+                    renderInventory();
+                    
+                    // Reset form
+                    document.getElementById('item-name').value = '';
+                    document.getElementById('item-price').value = '';
+                    document.getElementById('item-stock').value = '';
+                } else {
+                    alert('Please fill in all fields correctly.');
+                }
+            });
+            
+            // Cancel add menu item
+            document.getElementById('cancel-add-item').addEventListener('click', function() {
+                document.getElementById('add-menu-item-modal').classList.remove('active');
+            });
+            
+            // View reports
+            document.getElementById('view-reports').addEventListener('click', function() {
+                document.getElementById('view-reports-modal').classList.add('active');
+                
+                // Populate reports list
+                const reportsList = document.getElementById('reports-list');
+                reportsList.innerHTML = '';
+                
+                reports.forEach(report => {
+                    const reportElement = document.createElement('div');
+                    reportElement.className = 'report-item';
+                    reportElement.innerHTML = `
+                        <div class="report-title">${report.title}</div>
+                        <div class="report-description">${report.description}</div>
+                        <div style="font-size: 0.8rem; color: #888; margin-top: 0.3rem;">Generated: ${report.date}</div>
+                    `;
+                    
+                    reportElement.addEventListener('click', function() {
+                        alert(`Opening report: ${report.title}`);
+                    });
+                    
+                    reportsList.appendChild(reportElement);
+                });
+            });
+            
+            // Close reports
+            document.getElementById('close-reports').addEventListener('click', function() {
+                document.getElementById('view-reports-modal').classList.remove('active');
+            });
+            
+            // Manage staff
+            document.getElementById('manage-staff').addEventListener('click', function() {
+                document.getElementById('manage-staff-modal').classList.add('active');
+                
+                // Populate staff list
+                const staffList = document.getElementById('staff-list');
+                staffList.innerHTML = '';
+                
+                staffMembers.forEach(staff => {
+                    const staffElement = document.createElement('div');
+                    staffElement.className = 'staff-member';
+                    staffElement.innerHTML = `
+                        <div class="staff-info">
+                            <div class="staff-name">${staff.name}</div>
+                            <div class="staff-role">${staff.role} • ${staff.status}</div>
+                        </div>
+                        <div class="staff-actions">
+                            <button class="btn btn-secondary btn-small edit-staff-btn" data-id="${staff.id}">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                    `;
+                    
+                    staffList.appendChild(staffElement);
+                });
+            });
+            
+            // Close staff modal
+            document.getElementById('close-staff-modal').addEventListener('click', function() {
+                document.getElementById('manage-staff-modal').classList.remove('active');
+            });
+            
+            // Add staff member
+            document.getElementById('add-staff-member').addEventListener('click', function() {
+                alert('Add new staff member feature would open here');
+            });
+            
+            // Update stock buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('update-stock-btn') || 
+                    e.target.parentElement.classList.contains('update-stock-btn')) {
+                    
+                    const btn = e.target.classList.contains('update-stock-btn') ? 
+                        e.target : e.target.parentElement;
+                    const itemId = parseInt(btn.getAttribute('data-id'));
+                    
+                    document.getElementById('update-stock-modal').classList.add('active');
+                    
+                    // Populate the stock item dropdown
+                    const stockItemSelect = document.getElementById('stock-item');
+                    stockItemSelect.innerHTML = '';
+                    
+                    const item = menuItems.find(i => i.id === itemId);
+                    if (item) {
+                        const option = document.createElement('option');
+                        option.value = item.id;
+                        option.textContent = item.name;
+                        option.selected = true;
+                        stockItemSelect.appendChild(option);
+                        
+                        document.getElementById('stock-quantity').value = item.stock;
+                    }
+                }
+                
+                if (e.target.classList.contains('restock-btn') || 
+                    e.target.parentElement.classList.contains('restock-btn')) {
+                    
+                    const btn = e.target.classList.contains('restock-btn') ? 
+                        e.target : e.target.parentElement;
+                    const itemId = parseInt(btn.getAttribute('data-id'));
+                    
+                    const item = menuItems.find(i => i.id === itemId);
+                    if (item) {
+                        // Auto-restock to 20 for demonstration
+                        item.stock = 20;
+                        item.status = 'good';
+                        alert(`${item.name} restocked to 20 units!`);
+                        renderDashboard();
+                        renderInventory();
+                    }
+                }
+                
+                // View order details
+                if (e.target.classList.contains('view-order-btn') || 
+                    e.target.parentElement.classList.contains('view-order-btn')) {
+                    
+                    const btn = e.target.classList.contains('view-order-btn') ? 
+                        e.target : e.target.parentElement;
+                    const orderId = parseInt(btn.getAttribute('data-id'));
+                    
+                    const order = orders.find(o => o.id === orderId);
+                    if (order) {
+                        document.getElementById('order-details-modal').classList.add('active');
+                        
+                        const orderDetailsContent = document.getElementById('order-details-content');
+                        orderDetailsContent.innerHTML = `
+                            <div class="order-details">
+                                <div class="order-detail-item">
+                                    <span class="detail-label">Order ID:</span>
+                                    <span class="detail-value">#${order.id}</span>
+                                </div>
+                                <div class="order-detail-item">
+                                    <span class="detail-label">Status:</span>
+                                    <span class="detail-value">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</span>
+                                </div>
+                                <div class="order-detail-item">
+                                    <span class="detail-label">Time:</span>
+                                    <span class="detail-value">${order.time}</span>
+                                </div>
+                                <div class="order-detail-item">
+                                    <span class="detail-label">Date:</span>
+                                    <span class="detail-value">${order.date}</span>
+                                </div>
+                                <div class="order-detail-item">
+                                    <span class="detail-label">Items:</span>
+                                    <span class="detail-value">${order.items.join(', ')}</span>
+                                </div>
+                                <div class="order-detail-item">
+                                    <span class="detail-label">Total:</span>
+                                    <span class="detail-value">R${order.total.toFixed(2)}</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                // Order action buttons
+                if (e.target.classList.contains('start-order-btn') || 
+                    e.target.parentElement.classList.contains('start-order-btn')) {
+                    
+                    const btn = e.target.classList.contains('start-order-btn') ? 
+                        e.target : e.target.parentElement;
+                    const orderId = parseInt(btn.getAttribute('data-id'));
+                    
+                    const order = orders.find(o => o.id === orderId);
+                    if (order) {
+                        order.status = 'preparing';
+                        alert(`Order #${orderId} is now being prepared!`);
+                        renderDashboard();
+                        renderOrdersManagement();
+                    }
+                }
+                
+                if (e.target.classList.contains('complete-order-btn') || 
+                    e.target.parentElement.classList.contains('complete-order-btn')) {
+                    
+                    const btn = e.target.classList.contains('complete-order-btn') ? 
+                        e.target : e.target.parentElement;
+                    const orderId = parseInt(btn.getAttribute('data-id'));
+                    
+                    const order = orders.find(o => o.id === orderId);
+                    if (order) {
+                        order.status = 'ready';
+                        alert(`Order #${orderId} is now ready for pickup!`);
+                        renderDashboard();
+                        renderOrdersManagement();
+                        
+                        // In a real system, this would trigger a notification to the customer
+                    }
+                }
+                
+                if (e.target.classList.contains('collect-order-btn') || 
+                    e.target.parentElement.classList.contains('collect-order-btn')) {
+                    
+                    const btn = e.target.classList.contains('collect-order-btn') ? 
+                        e.target : e.target.parentElement;
+                    const orderId = parseInt(btn.getAttribute('data-id'));
+                    
+                    const order = orders.find(o => o.id === orderId);
+                    if (order) {
+                        order.status = 'completed';
+                        alert(`Order #${orderId} has been collected!`);
+                        renderDashboard();
+                        renderOrdersManagement();
+                    }
+                }
+            });
+            
+            // Modal close buttons
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.classList.remove('active');
+                    });
+                });
+            });
+            
+            document.getElementById('close-order-modal').addEventListener('click', function() {
+                document.getElementById('order-details-modal').classList.remove('active');
+            });
+            
+            document.getElementById('cancel-stock-update').addEventListener('click', function() {
+                document.getElementById('update-stock-modal').classList.remove('active');
+            });
+            
+            // Save stock update
+            document.getElementById('save-stock-update').addEventListener('click', function() {
+                const itemId = parseInt(document.getElementById('stock-item').value);
+                const newQuantity = parseInt(document.getElementById('stock-quantity').value);
+                
+                const item = menuItems.find(i => i.id === itemId);
+                if (item) {
+                    item.stock = newQuantity;
+                    
+                    // Update status
+                    if (newQuantity === 0) {
+                        item.status = 'out';
+                    } else if (newQuantity < 5) {
+                        item.status = 'low';
+                    } else {
+                        item.status = 'good';
+                    }
+                    
+                    alert(`Stock for ${item.name} updated to ${newQuantity}!`);
+                    document.getElementById('update-stock-modal').classList.remove('active');
+                    renderDashboard();
+                    renderInventory();
+                }
+            });
+            
+            // Quick action buttons
+            document.getElementById('update-stock').addEventListener('click', function() {
+                document.getElementById('update-stock-modal').classList.add('active');
+                
+                // Populate the stock item dropdown
+                const stockItemSelect = document.getElementById('stock-item');
+                stockItemSelect.innerHTML = '';
+                
+                menuItems.forEach(item => {
+                    const option = document.createElement('option');
+                    option.value = item.id;
+                    option.textContent = item.name;
+                    stockItemSelect.appendChild(option);
+                });
+            });
+            
+            document.getElementById('add-new-item').addEventListener('click', function() {
+                document.getElementById('add-menu-item-modal').classList.add('active');
+            });
+            
+            document.getElementById('export-stock').addEventListener('click', function() {
+                alert('Stock data exported successfully!');
+            });
+        }
+    </script>
+</body>
+</html>

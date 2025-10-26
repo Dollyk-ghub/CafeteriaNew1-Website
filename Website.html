@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Cafeteria - Order Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #FFFFFF;
+            --accent: #FF0000;
+            --light: #F5F5F5;
+            --dark: #1A1A1A;
+            --text: #333333;
+            --background: #F8F8F8;
+            --card: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #333333);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--accent);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://www.moneyweb.co.za/wp-content/uploads/2014/09/IMG_0667-ADvTECH-1024x683.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #cc0000;
+            transform: translateY(-3px);
+        }
+        
+        .features {
+            margin: 3rem 0;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .feature-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .page-title {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .page-subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .menu-category {
+            margin-bottom: 3rem;
+        }
+        
+        .menu-category h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .menu-item {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+        
+        .item-price {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .item-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .stock {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .in-stock {
+            background: #ffe6e6;
+            color: var(--accent);
+        }
+        
+        .low-stock {
+            background: #f2e6d9;
+            color: var(--accent);
+        }
+        
+        .out-of-stock {
+            background: #f2e6e6;
+            color: #c53e3e;
+        }
+        
+        .order-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .order-btn:hover {
+            background: var(--accent);
+        }
+        
+        .order-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .cart-container {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .cart-items {
+            margin: 1.5rem 0;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: right;
+            margin-top: 1rem;
+            color: var(--accent);
+        }
+        
+        .checkout-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background: #cc0000;
+        }
+        
+        .checkout-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+            max-width: 300px;
+        }
+        
+        .notification.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .order-status {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-preparing {
+            background: #ffe6e6;
+            color: var(--accent);
+        }
+        
+        .status-ready {
+            background: #e6f2e6;
+            color: #2C5530;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Campus Cafeteria</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-tab="home">Home</a></li>
+                    <li><a href="#" data-tab="menu">Menu</a></li>
+                    <li><a href="#" data-tab="cart">My Cart</a></li>
+                    <li><a href="#" data-tab="orders">My Orders</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="tab-content active">
+            <div class="hero">
+                <h2>Welcome to Campus Cafeteria</h2>
+                <p>Delicious meals, quick service, and a comfortable atmosphere - your favorite spot on campus for great food!</p>
+                <button class="cta-button" id="explore-menu">Explore Our Menu</button>
+            </div>
+            
+            <div class="features">
+                <div class="menu-items">
+                    <div class="feature-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Fast Service</h3>
+                        <p>Skip the long queues with our online ordering system. Order ahead and pick up when ready.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-utensil-spoon"></i>
+                        <h3>Fresh Ingredients</h3>
+                        <p>We use only the freshest ingredients to prepare your favorite meals daily.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Easy Ordering</h3>
+                        <p>Order from your phone or computer and get notified when your food is ready.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Page -->
+        <div id="menu" class="tab-content">
+            <h2 class="page-title">Our Menu</h2>
+            <p class="page-subtitle">Order your favorite meals and snacks from the Campus Cafeteria</p>
+            
+            <div class="menu-category">
+                <h3>Main Meals</h3>
+                <div class="menu-items" id="main-meals">
+                    <!-- Main meal items will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h3>Snacks & Drinks</h3>
+                <div class="menu-items" id="snacks-drinks">
+                    <!-- Snack and drink items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cart Page -->
+        <div id="cart" class="tab-content">
+            <h2 class="page-title">My Cart</h2>
+            <div class="cart-container">
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items will be populated by JavaScript -->
+                </div>
+                <div class="cart-total" id="cart-total">Total: R0.00</div>
+                <button class="checkout-btn" id="checkout-btn" disabled>Place Order</button>
+            </div>
+        </div>
+        
+        <!-- Orders Page -->
+        <div id="orders" class="tab-content">
+            <h2 class="page-title">My Orders</h2>
+            <div class="order-status" id="order-status">
+                <!-- Order status will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        Your order is ready for pickup! Thank you for choosing Campus Cafeteria.
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Campus Cafeteria. All rights reserved.</p>
+            <p>Powered by ImpactTech Solutions</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu data with updated image URLs
+        const menuItems = {
+            mainMeals: [
+                { 
+                    id: 1, 
+                    name: "Small Chips", 
+                    price: 15.00, 
+                    description: "Crispy golden fries served with a sprinkle of salt", 
+                    image: "https://localtakeaway.com.au/wp-content/uploads/2020/03/french-fries.webp",
+                    stock: 20, 
+                    category: "main" 
+                },
+                { 
+                    id: 2, 
+                    name: "Medium Chips", 
+                    price: 25.00, 
+                    description: "Generous portion of our signature crispy fries", 
+                    image: "https://localtakeaway.com.au/wp-content/uploads/2020/03/french-fries.webp",
+                    stock: 15, 
+                    category: "main" 
+                },
+                { 
+                    id: 3, 
+                    name: "Large Chips", 
+                    price: 35.00, 
+                    description: "Large portion of our famous golden fries", 
+                    image: "https://localtakeaway.com.au/wp-content/uploads/2020/03/french-fries.webp",
+                    stock: 10, 
+                    category: "main" 
+                },
+                { 
+                    id: 4, 
+                    name: "Dibeko", 
+                    price: 2.00, 
+                    description: "Traditional meat stew served with pap", 
+                    image: "https://thecompletecookbook.wordpress.com/wp-content/uploads/2012/09/vetkoek-12.jpg",
+                    stock: 8, 
+                    category: "main" 
+                },
+                { 
+                    id: 5, 
+                    name: "Polony", 
+                    price: 3.00, 
+                    description: "Savory sausage served with chips and sauce", 
+                    image: "https://www.shutterstock.com/image-photo/mortadella-slice-isolated-luncheon-meat-cut-2483755193",
+                    stock: 12, 
+                    category: "main" 
+                },
+
+                { 
+                    id: 7, 
+                    name: "Russian & Chips", 
+                    price: 25.00, 
+                    description: "Classic battered fish with golden fries", 
+                    image: "https://www.fish2go.co.za/wordpress/wp-content/uploads/2020/04/russian-chips--scaled.jpg",
+                    stock: 10, 
+                    category: "main" 
+                }
+            ],
+            snacksDrinks: [
+                { 
+                    id: 8, 
+                    name: "GoSlow", 
+                    price: 8.00, 
+                    description: "Energy bar for sustained energy throughout the day", 
+                    image: "https://web.facebook.com/photo/?fbid=556626503173763&set=a.556626486507098",
+                    stock: 25, 
+                    category: "snack" 
+                },
+                { 
+                    id: 9, 
+                    name: "Fanta Orange", 
+                    price: 15.00, 
+                    description: "Refreshing orange soda to quench your thirst", 
+                    image: "https://barkeeper.co.za/wp-content/uploads/2021/06/fanta-orange-300ml-1.jpg",
+                    stock: 30, 
+                    category: "drink" 
+                },
+                { 
+                    id: 10, 
+                    name: "Stoney", 
+                    price: 15.00, 
+                    description: "Ginger beer with a strong, refreshing kick", 
+                    image: "https://www.capetocairo.com.au/wp-content/uploads/2022/02/Stoney-515Wx515H.webp",
+                    stock: 20, 
+                    category: "drink" 
+                },
+                { 
+                    id: 11, 
+                    name: "Coke", 
+                    price: 15.00, 
+                    description: "Classic cola, always refreshing", 
+                    image: "https://www.gfsstore.com/wp-content/uploads/2025/04c/437291-IPG-6-1744345816.jpg",
+                    stock: 25, 
+                    category: "drink" 
+                },
+
+                { 
+                    id: 10, 
+                    name: "Energy Drink", 
+                    price: 16.00, 
+                    description: "Boost your energy with our selection of energy drinks", 
+                    image: "https://thumbs.dreamstime.com/b/cans-energy-drinks-18181570.jpg",
+                    stock: 25, 
+                    category: "drink" 
+                },
+                
+            ]
+        };
+
+        // Orders data
+        let orders = [
+            { id: 1, items: ["Small Chips", "Coke", "GoSlow"], status: "ready", total: 42.00 },
+            { id: 2, items: ["Polony", "Fanta Orange"], status: "preparing", total: 55.00 }
+        ];
+
+        // Cart functionality
+        let cart = [];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMenu();
+            updateCartDisplay();
+            renderOrders();
+            setupEventListeners();
+        });
+
+        // Render menu items
+        function renderMenu() {
+            const mainMealsContainer = document.getElementById('main-meals');
+            const snacksDrinksContainer = document.getElementById('snacks-drinks');
+            
+            // Clear containers
+            mainMealsContainer.innerHTML = '';
+            snacksDrinksContainer.innerHTML = '';
+            
+            // Render main meals
+            menuItems.mainMeals.forEach(item => {
+                const menuItemElement = createMenuItemElement(item);
+                mainMealsContainer.appendChild(menuItemElement);
+            });
+            
+            // Render snacks and drinks
+            menuItems.snacksDrinks.forEach(item => {
+                const menuItemElement = createMenuItemElement(item);
+                snacksDrinksContainer.appendChild(menuItemElement);
+            });
+        }
+
+        // Create menu item element
+        function createMenuItemElement(item) {
+            const menuItem = document.createElement('div');
+            menuItem.className = 'menu-item';
+            
+            let stockClass = 'in-stock';
+            let stockText = 'In Stock';
+            
+            if (item.stock === 0) {
+                stockClass = 'out-of-stock';
+                stockText = 'Out of Stock';
+            } else if (item.stock < 5) {
+                stockClass = 'low-stock';
+                stockText = 'Low Stock';
+            }
+            
+            menuItem.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" class="item-image">
+                <div class="item-header">
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-price">R${item.price.toFixed(2)}</div>
+                </div>
+                <div class="item-description">${item.description}</div>
+                <div class="item-footer">
+                    <div class="stock ${stockClass}">${stockText}</div>
+                    <button class="order-btn" ${item.stock === 0 ? 'disabled' : ''} data-id="${item.id}">
+                        ${item.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+                    </button>
+                </div>
+            `;
+            
+            return menuItem;
+        }
+
+        // Render orders
+        function renderOrders() {
+            const orderStatusContainer = document.getElementById('order-status');
+            orderStatusContainer.innerHTML = '';
+            
+            if (orders.length === 0) {
+                orderStatusContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>No Orders Yet</h3>
+                        <p>Your orders will appear here once you place them.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            orders.forEach(order => {
+                const orderElement = document.createElement('div');
+                orderElement.className = 'status-item';
+                
+                let statusClass = 'status-preparing';
+                let statusText = 'Preparing';
+                
+                if (order.status === 'ready') {
+                    statusClass = 'status-ready';
+                    statusText = 'Ready for Pickup';
+                }
+                
+                orderElement.innerHTML = `
+                    <div>
+                        <strong>Order #${order.id}</strong>
+                        <p>${order.items.join(', ')}</p>
+                        <p><strong>Total: R${order.total.toFixed(2)}</strong></p>
+                    </div>
+                    <div class="status-badge ${statusClass}">${statusText}</div>
+                `;
+                
+                orderStatusContainer.appendChild(orderElement);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('nav a').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Update active nav link
+                    document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target tab content
+                    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+            
+            // Explore menu button
+            document.getElementById('explore-menu').addEventListener('click', function() {
+                document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="menu"]').classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                document.getElementById('menu').classList.add('active');
+            });
+            
+            // Add to cart buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('order-btn') && !e.target.disabled) {
+                    const itemId = parseInt(e.target.getAttribute('data-id'));
+                    addToCart(itemId);
+                }
+            });
+            
+            // Checkout button
+            document.getElementById('checkout-btn').addEventListener('click', function() {
+                if (cart.length > 0) {
+                    checkout();
+                } else {
+                    alert('Your cart is empty. Add some items before checking out.');
+                }
+            });
+        }
+
+        // Add item to cart
+        function addToCart(itemId) {
+            // Find the item in menu
+            const allItems = [...menuItems.mainMeals, ...menuItems.snacksDrinks];
+            const item = allItems.find(i => i.id === itemId);
+            
+            if (item && item.stock > 0) {
+                // Check if item already in cart
+                const existingItem = cart.find(i => i.id === itemId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        quantity: 1
+                    });
+                }
+                
+                // Update stock (temporarily for demo)
+                item.stock -= 1;
+                
+                // Re-render menu to update stock status
+                renderMenu();
+                
+                // Update cart display
+                updateCartDisplay();
+                
+                // Show success message
+                alert(`${item.name} added to cart!`);
+            }
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            // Clear cart items
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your Cart is Empty</h3>
+                        <p>Add some delicious items from our menu!</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+                cartTotalElement.textContent = 'Total: R0.00';
+                return;
+            }
+            
+            checkoutBtn.disabled = false;
+            
+            // Calculate total
+            let total = 0;
+            
+            // Add each cart item
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <div>${item.name} x ${item.quantity}</div>
+                    <div>R${itemTotal.toFixed(2)}</div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+            
+            // Update total
+            cartTotalElement.textContent = `Total: R${total.toFixed(2)}`;
+        }
+
+        // Checkout process
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            // Create new order
+            const orderId = orders.length > 0 ? Math.max(...orders.map(o => o.id)) + 1 : 1;
+            const orderItems = cart.map(item => item.name);
+            const orderTotal = calculateTotal();
+            
+            const newOrder = {
+                id: orderId,
+                items: orderItems,
+                status: 'preparing',
+                total: orderTotal
+            };
+            
+            orders.push(newOrder);
+            
+            // In a real application, this would send the order to the server
+            alert(`Order #${orderId} placed successfully! Your total is R${orderTotal.toFixed(2)}. You will be notified when your order is ready.`);
+            
+            // Clear cart and reset total to R0.00
+            cart = [];
+            updateCartDisplay();
+            
+            // Update orders display
+            renderOrders();
+            
+            // Switch to orders tab
+            document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+            document.querySelector('[data-tab="orders"]').classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            document.getElementById('orders').classList.add('active');
+            
+            // Simulate order preparation and readiness (management side updating)
+            setTimeout(() => {
+                newOrder.status = 'ready';
+                renderOrders();
+                // Show notification when order is ready
+                document.getElementById('notification').classList.add('show');
+                
+                // Hide notification after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('notification').classList.remove('show');
+                }, 5000);
+            }, 8000); // 8 seconds to simulate preparation time
+        }
+
+        // Calculate cart total
+        function calculateTotal() {
+            return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+    </script>
+</body>
+</html>
